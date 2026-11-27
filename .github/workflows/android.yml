@@ -19,11 +19,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      # GitHub-hosted ubuntu-latest runners already ship an Android SDK (cmdline-tools on
+      # PATH, ANDROID_HOME set). The android-actions/setup-android@v3 action tries to
+      # additionally install the long-removed legacy 'tools' package and fails outright,
+      # so we skip it and just accept licenses + fetch the specific platform/build-tools.
+      - name: Accept SDK licenses and install platform + build-tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
