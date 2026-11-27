@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Block Blast Auto Player</string>
+    <string name="accessibility_service_description">Cho phép Block Blast Auto Player đọc bàn cờ qua ảnh chụp màn hình và tự động kéo thả khối khi bạn bấm START.</string>
+</resources>
